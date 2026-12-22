@@ -1,6 +1,6 @@
 # BERT
 
-Fine-tuning `rubert-tiny2` (cross-encoder) на парах «запрос — заголовок» с таргетом `item_contact`; ранжирование объявлений внутри запроса (`query_id`), метрика — NDCG@10. Код — `Bert_FineTune_Colab.ipynb` (запускается в Colab на T4 GPU) и тот же код одним файлом `bert_finetune_colab.py`; отчёт — `README.md`; сабмит — `solution_bert.csv` (`query_id`, `item_id`). Данные (`*.parquet`) и веса модели в git не хранятся: веса сохраняются на Google Drive в `bert_ad_ranking/`.
+Fine-tuning `rubert-tiny2` (cross-encoder) на парах «запрос — заголовок» с таргетом `item_contact`; ранжирование объявлений внутри запроса (`query_id`), метрика — NDCG@10. Код — `bert_finetune_colab.py` (запускается в Colab на T4 GPU), ноутбуков в репозитории нет; отчёт — `README.md`; сабмит — `solution_bert.csv` (`query_id`, `item_id`). Данные (`*.parquet`) и веса модели в git не хранятся: веса сохраняются на Google Drive в `bert_ad_ranking/`.
 
 ## Review guidelines
 
@@ -15,4 +15,4 @@ Fine-tuning `rubert-tiny2` (cross-encoder) на парах «запрос — з
 - **Невоспроизводимость.** Случайные операции (фолды, подвыборка, перемешивание, инициализация и обучение модели) должны использовать фиксированный seed.
 - **Нехватку памяти в Colab.** Загрузка `item_description` целиком или другие операции, которые заметно увеличивают пиковое потребление памяти на 7.8M строк.
 - **Потерю или порчу весов.** Веса, токенизатор и метаданные обучения сохраняются так, чтобы модель загружалась через `from_pretrained` и давала те же оценки.
-- **Расхождение README, ноутбука и `.py`.** Цифры NDCG, параметры и описание метода в `README.md` должны совпадать с кодом и результатами; код ноутбука и `bert_finetune_colab.py` должен совпадать.
+- **Расхождение README и кода.** Цифры NDCG, параметры и описание метода в `README.md` должны совпадать с `bert_finetune_colab.py` и результатами его запуска.
