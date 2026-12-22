@@ -66,7 +66,7 @@ enc = tokenizer(['детские ботинки'], ['Ботинки зимние
 score = model(**enc).logits.squeeze(-1)  # логит вероятности контакта
 ```
 
-Сабмит на test: `solution_bert.csv` (`query_id`, `item_id`, внутри запроса — по убыванию оценки модели).
+Сабмит на test: [`solution_bert.csv`](solution_bert.csv) (`query_id`, `item_id`, внутри запроса — по убыванию оценки модели).
 
 ## Выводы
 
