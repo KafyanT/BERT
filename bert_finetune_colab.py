@@ -1,4 +1,7 @@
-# Colab script — запускать в Google Colab (Runtime → Change runtime type → T4 GPU).
+# Colab script — запускать в Google Colab (Runtime → Change runtime type → T4 GPU):
+# положить файл в корень Google Drive и выполнить в ячейке
+#   from google.colab import drive; drive.mount('/content/drive')
+#   %run /content/drive/MyDrive/bert_finetune_colab.py
 # Пакеты не ставим: всё нужное (polars, torch, transformers, sklearn) уже есть в Colab, а свой torch ломает предустановленный torchvision.
 #
 # Fine-tune BERT (cross-encoder) на парах «запрос — заголовок» с таргетом item_contact.
@@ -17,6 +20,10 @@ import torch
 import torch.nn.functional as F
 from google.colab import drive
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup, set_seed
+
+import sklearn, transformers
+print(', '.join(f'{m.__name__} {m.__version__}' for m in (pl, torch, transformers, np, sklearn)),
+      '| GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'нет')
 
 drive.mount('/content/drive')
 
