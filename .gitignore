@@ -1,0 +1,5 @@
+*.parquet
+bert_ad_ranking/
+*.safetensors
+__pycache__/
+.ipynb_checkpoints/
