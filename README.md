@@ -2,9 +2,16 @@
 
 Часть проекта [Classic-ML-Ranking-Project](https://github.com/KafyanT/Classic-ML-Ranking-Project): там основной ноутбук (LightGBM lambdarank). Числа TF-IDF + LogReg и Word2Vec/FastText + LogReg в таблице ниже — из отдельных экспериментов того же проекта на тех же фолдах.
 
-**Запуск.** Положить `train-dset.parquet` и `test-dset-small.parquet` в корень Google Drive, открыть `Bert_FineTune_Colab.ipynb` в Colab, Runtime → Change runtime type → **T4 GPU** → Run all. Пакеты не устанавливаются — используются предустановленные в Colab. Данные и веса в репозитории не хранятся.
+**Запуск.** Положить `train-dset.parquet` и `test-dset-small.parquet` в корень Google Drive, туда же положить `bert_finetune_colab.py`. В Colab: Runtime → Change runtime type → **T4 GPU**, затем в ячейке:
 
-Код: [`Bert_FineTune_Colab.ipynb`](Bert_FineTune_Colab.ipynb) (запуск в Colab), тот же код одним файлом — [`bert_finetune_colab.py`](bert_finetune_colab.py).
+```python
+from google.colab import drive; drive.mount('/content/drive')
+%run /content/drive/MyDrive/bert_finetune_colab.py
+```
+
+Пакеты не устанавливаются — используются предустановленные в Colab. Данные и веса в репозитории не хранятся.
+
+Код: [`bert_finetune_colab.py`](bert_finetune_colab.py).
 
 ## Задача
 
@@ -37,7 +44,7 @@
 
 ## Результаты
 
-> Число получено запуском `Bert_FineTune_Colab.ipynb` в Google Colab (Tesla T4). Версии: polars 1.35.2, torch 2.14.1+cu130, transformers 5.24.1, numpy 2.4.6, scikit-learn 1.6.1 (предустановленные в Colab).
+> Число получено запуском этого кода в Google Colab (Tesla T4). Версии: polars 1.35.2, torch 2.14.1+cu130, transformers 5.24.1, numpy 2.4.6, scikit-learn 1.6.1 (предустановленные в Colab).
 
 | Модель | NDCG@10, фолд 0 |
 |--------|-----------------|
@@ -56,7 +63,7 @@
 - `tokenizer.json`, `tokenizer_config.json` — токенизатор;
 - `train_meta.json` — параметры обучения, фолды, полученный NDCG@10.
 
-После сохранения ноутбук загружает модель с Drive и проверяет, что она даёт те же оценки. Загрузка для дальнейшего использования:
+После сохранения скрипт загружает модель с Drive и проверяет, что она даёт те же оценки. Загрузка для дальнейшего использования:
 
 ```python
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
